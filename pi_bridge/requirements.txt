@@ -1,0 +1,26 @@
+# Raspberry Pi Bridge Requirements
+
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+websockets==12.0
+python-multipart==0.0.6
+
+# ROS2 (installed via apt, not pip)
+# sudo apt install ros-jazzy-desktop
+
+# Computer Vision
+opencv-python==4.9.0.80
+numpy==1.26.3
+Pillow==10.2.0
+
+# Communication
+requests==2.31.0
+aiofiles==23.2.1
+
+# Configuration
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Utilities
+psutil==5.9.8

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sony SSUP Bot - Control Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN (Development only) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            bg: "#0a0e1a",      // Deep navy background
+            card: "#1a2332",    // Navy card/sidebar panels
+            accent: "#4a90e2",  // Soft blue accent
+            accent2: "#2ecc71", // Soft green accent
+            danger: "#e74c3c",  // Soft red
+            warning: "#f39c12", // Soft orange
+            text: "#e8f4fd",    // Soft white text
+            muted: "#7a8b99",   // Muted blue-gray
+            border: "#2c3e50",  // Dark blue border
+            hover: "#243447"    // Hover state
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-bg text-text min-h-screen font-sans">
+  
+  <!-- Main Container -->
+  <div class="flex min-h-screen">
+    
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebarToggle" class="fixed top-4 right-4 z-50 p-2 bg-card border border-border rounded-lg text-text hover:bg-hover transition-colors">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+      </svg>
+    </button>
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-72 bg-card border-r border-border flex flex-col flex-shrink-0 transition-transform duration-300 ease-in-out relative z-10">
+      
+      <!-- Header -->
+      <div class="p-6 border-b border-border">
+        <h1 class="text-2xl font-bold text-text mb-4">Sony SSUP Bot</h1>
+        
+        <!-- System Status -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-semibold text-muted uppercase tracking-wide">System Status</h3>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-text">Server</span>
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-accent2 rounded-full"></div>
+                <span class="text-xs text-accent2">Online</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-text">Bot</span>
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-accent2 rounded-full"></div>
+                <span class="text-xs text-accent2">Online</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-text">Connection</span>
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-danger rounded-full"></div>
+                <span class="text-xs text-danger">Offline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Navigation Menu -->
+      <nav class="flex-1 p-4">
+        <div class="space-y-2">
+          <button data-page="dashboard" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-all duration-200 bg-accent text-white font-medium">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+          <button data-page="joint-states" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-all duration-200 hover:bg-hover text-text font-medium">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Joint States</span>
+          </button>
+          <button data-page="camera" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-all duration-200 hover:bg-hover text-text font-medium">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+            </svg>
+            <span>Camera</span>
+          </button>
+          <button data-page="telemetry" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-all duration-200 hover:bg-hover text-text font-medium">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+              <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+            </svg>
+            <span>Telemetry</span>
+          </button>
+        </div>
+      </nav>
+      
+      <!-- Connection Alert -->
+      <div class="p-4 border-t border-border">
+        <button class="w-full flex items-center space-x-2 px-3 py-2 bg-danger text-white rounded-lg text-sm font-medium hover:bg-red-600 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          </svg>
+          <span>1 connection issue</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-h-screen relative z-0">
+      
+      <!-- Dashboard Page -->
+      <section id="dashboard" class="page">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 h-full">
+          
+          <!-- Camera Feed Panel -->
+          <div class="bg-card rounded-lg border border-border p-4">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-semibold text-text">Camera Feed</h2>
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-danger rounded-full"></div>
+                <span class="text-xs text-danger">Camera Offline</span>
+              </div>
+            </div>
+            <div class="relative bg-black rounded-lg h-80 flex items-center justify-center">
+              <div class="text-center">
+                <svg class="w-16 h-16 text-muted mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                </svg>
+                <p class="text-muted text-sm">Camera feed will be available when connected.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Robot Control Panel -->
+          <div class="bg-card rounded-lg border border-border p-4">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-semibold text-text">Robot Control</h2>
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-danger rounded-full"></div>
+                <span class="text-xs text-danger">Disconnected</span>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="text-center">
+                <p class="text-sm text-muted mb-2">Current Command: <span class="text-text font-medium">STOP</span></p>
+                <p class="text-xs text-muted">Use keyboard arrow keys or buttons below</p>
+              </div>
+              
+              <!-- Motion Controls -->
+              <div class="flex flex-col items-center space-y-4">
+                <button class="w-20 h-20 bg-accent2 hover:bg-green-600 text-white rounded-lg font-bold text-sm transition-colors" data-command="FWD">FWD</button>
+                
+                <div class="flex space-x-4">
+                  <button class="w-20 h-20 bg-accent hover:bg-blue-600 text-white rounded-lg font-bold text-sm transition-colors" data-command="LEFT">LEFT</button>
+                  <button class="w-20 h-20 bg-gray-800 hover:bg-gray-700 text-white rounded-lg font-bold text-sm transition-colors" data-command="STOP">STOP</button>
+                  <button class="w-20 h-20 bg-warning hover:bg-orange-600 text-white rounded-lg font-bold text-sm transition-colors" data-command="RIGHT">RIGHT</button>
+                </div>
+                
+                <button class="w-20 h-20 bg-danger hover:bg-red-600 text-white rounded-lg font-bold text-sm transition-colors" data-command="BWD">BWD</button>
+              </div>
+              
+              <!-- Speed Control -->
+              <div class="flex items-center justify-center space-x-3">
+                <span class="text-sm text-muted">Speed:</span>
+                <input type="number" value="100" min="0" max="255" class="w-20 px-2 py-1 bg-card border border-border rounded text-center text-sm text-text">
+                <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors">Set</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Telemetry Panel -->
+          <div class="bg-card rounded-lg border border-border p-4">
+            <h2 class="text-lg font-semibold text-text mb-4">Telemetry</h2>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-muted">Battery</span>
+                <div class="flex items-center space-x-2">
+                  <div class="w-2 h-2 bg-danger rounded-full"></div>
+                  <span class="text-sm text-danger">Disconnected</span>
+                  <span class="text-sm text-text font-medium">0%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-muted">Temperature</span>
+                <span class="text-sm text-text font-medium">0°C</span>
+              </div>
+              <div class="space-y-2">
+                <span class="text-sm text-muted">Position</span>
+                <div class="grid grid-cols-3 gap-2 text-sm">
+                  <div class="text-center">
+                    <div class="text-muted">X</div>
+                    <div class="text-text font-medium">0</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="text-muted">Y</div>
+                    <div class="text-text font-medium">0</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="text-muted">Z</div>
+                    <div class="text-text font-medium">0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Status Panel -->
+          <div class="bg-card rounded-lg border border-border p-4">
+            <h2 class="text-lg font-semibold text-text mb-4">System Status</h2>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 bg-hover rounded">
+                <div>
+                  <div class="font-medium text-text">Raspberry Pi</div>
+                  <div class="text-xs text-muted">No data available</div>
+                </div>
+                <div class="w-2 h-2 bg-danger rounded-full"></div>
+              </div>
+              <div class="flex items-center justify-between p-3 bg-hover rounded">
+                <div>
+                  <div class="font-medium text-text">Sony Spresense</div>
+                  <div class="text-xs text-muted">No data available</div>
+                </div>
+                <div class="w-2 h-2 bg-danger rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Joint States Page (Raw Bot Controls) -->
+      <section id="joint-states" class="page hidden">
+        <div class="mb-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-2xl font-bold text-text mb-2">Raw Bot Controls</h1>
+              <p class="text-muted">Control each joint and motion for calibration, testing, and debugging</p>
+            </div>
+            <div class="flex items-center space-x-4">
+              <label class="flex items-center space-x-2 text-sm text-muted">
+                <input type="checkbox" id="mirrorToggle" class="rounded">
+                <span>Mirror Arms</span>
+              </label>
+              <div class="flex items-center space-x-2">
+                <div class="w-3 h-3 bg-danger rounded-full" id="statusDot"></div>
+                <span class="text-sm text-muted" id="statusText">Disconnected</span>
+              </div>
+              <button id="connectBtn" class="px-4 py-2 bg-accent text-white rounded-lg font-medium hover:scale-105 transition">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arm Control Buttons -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-text mb-3">Arm Control</h3>
+          <div class="flex flex-wrap gap-3">
+            <button id="initArmsBtn" class="px-4 py-2 bg-accent text-white rounded-lg hover:bg-blue-600 transition-colors">Init Arms</button>
+            <button id="resetArmsBtn" class="px-4 py-2 bg-warning text-white rounded-lg hover:bg-orange-600 transition-colors">Reset Arms</button>
+            <button id="openArmsBtn" class="px-4 py-2 bg-accent2 text-white rounded-lg hover:bg-green-600 transition-colors">Open Arms</button>
+            <button id="closeArmsBtn" class="px-4 py-2 bg-danger text-white rounded-lg hover:bg-red-600 transition-colors">Close Arms</button>
+          </div>
+        </div>
+
+        <!-- Dual Arm Servo Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <!-- Arm 1 Controls -->
+          <div class="space-y-4">
+            <h3 class="text-xl font-semibold text-accent mb-4">Arm 1 Controls</h3>
+            
+            <!-- J1A Control -->
+            <div class="bg-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/10">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-lg font-medium text-accent">Joint 1 (J1A)</h4>
+                <span class="text-sm text-muted">Command: J1A &lt;angle&gt;</span>
+              </div>
+              <div class="space-y-4">
+                <input id="sliderJ1A" type="range" min="-55" max="55" value="0" step="1" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-muted">-55°</span>
+                  <span class="text-lg font-bold text-text" id="valJ1A">0°</span>
+                  <span class="text-sm text-muted">55°</span>
+                </div>
+                <div class="flex space-x-2">
+                  <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ1A', 0)">Center</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ1A', 45)">45°</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ1A', -45)">-45°</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- J2A Control -->
+            <div class="bg-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/10">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-lg font-medium text-accent">Joint 2 (J2A)</h4>
+                <span class="text-sm text-muted">Command: J2A &lt;angle&gt;</span>
+              </div>
+              <div class="space-y-4">
+                <input id="sliderJ2A" type="range" min="-55" max="55" value="0" step="1" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-muted">-55°</span>
+                  <span class="text-lg font-bold text-text" id="valJ2A">0°</span>
+                  <span class="text-sm text-muted">55°</span>
+                </div>
+                <div class="flex space-x-2">
+                  <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ2A', 0)">Center</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ2A', 45)">45°</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ2A', -45)">-45°</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arm 2 Controls -->
+          <div class="space-y-4">
+            <h3 class="text-xl font-semibold text-accent mb-4">Arm 2 Controls</h3>
+            
+            <!-- J1B Control -->
+            <div class="bg-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/10">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-lg font-medium text-accent">Joint 1 (J1B)</h4>
+                <span class="text-sm text-muted">Command: J1B &lt;angle&gt;</span>
+              </div>
+              <div class="space-y-4">
+                <input id="sliderJ1B" type="range" min="-55" max="55" value="0" step="1" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-muted">-55°</span>
+                  <span class="text-lg font-bold text-text" id="valJ1B">0°</span>
+                  <span class="text-sm text-muted">55°</span>
+                </div>
+                <div class="flex space-x-2">
+                  <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ1B', 0)">Center</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ1B', 45)">45°</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ1B', -45)">-45°</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- J2B Control -->
+            <div class="bg-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/10">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-lg font-medium text-accent">Joint 2 (J2B)</h4>
+                <span class="text-sm text-muted">Command: J2B &lt;angle&gt;</span>
+              </div>
+              <div class="space-y-4">
+                <input id="sliderJ2B" type="range" min="-55" max="55" value="0" step="1" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-muted">-55°</span>
+                  <span class="text-lg font-bold text-text" id="valJ2B">0°</span>
+                  <span class="text-sm text-muted">55°</span>
+                </div>
+                <div class="flex space-x-2">
+                  <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ2B', 0)">Center</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ2B', 45)">45°</button>
+                  <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderJ2B', -45)">-45°</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Motion Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <!-- Forward/Backward Motion -->
+          <div class="bg-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/10">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-lg font-medium text-accent">Forward / Backward Motion</h4>
+              <span class="text-sm text-muted">Command: FWD / BCW</span>
+            </div>
+            <div class="space-y-4">
+              <input id="sliderFB" type="range" min="-255" max="255" value="0" step="5" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-muted">-255 (BCW)</span>
+                <span class="text-lg font-bold text-text" id="valFB">0</span>
+                <span class="text-sm text-muted">255 (FWD)</span>
+              </div>
+              <div class="flex space-x-2">
+                <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderFB', 0)">Stop</button>
+                <button class="px-3 py-1 bg-accent2 hover:bg-green-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderFB', 100)">FWD 100</button>
+                <button class="px-3 py-1 bg-danger hover:bg-red-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderFB', -100)">BCW 100</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left/Right Motion -->
+          <div class="bg-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/10">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-lg font-medium text-accent">Left / Right Motion</h4>
+              <span class="text-sm text-muted">Command: LEF / RIG</span>
+            </div>
+            <div class="space-y-4">
+              <input id="sliderLR" type="range" min="-255" max="255" value="0" step="5" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-muted">-255 (LEF)</span>
+                <span class="text-lg font-bold text-text" id="valLR">0</span>
+                <span class="text-sm text-muted">255 (RIG)</span>
+              </div>
+              <div class="flex space-x-2">
+                <button class="px-3 py-1 bg-accent hover:bg-blue-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderLR', 0)">Stop</button>
+                <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderLR', 100)">RIG 100</button>
+                <button class="px-3 py-1 bg-warning hover:bg-orange-600 text-white rounded text-sm transition-colors" onclick="setSliderValue('sliderLR', -100)">LEF 100</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Display -->
+        <div class="bg-card rounded-lg border border-border p-4">
+          <h3 class="text-lg font-semibold text-text mb-4">Command Log</h3>
+          <div id="log" class="bg-hover rounded p-4 h-40 overflow-auto font-mono text-sm text-text">
+            <div class="text-muted">Command log will appear here...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Camera Page -->
+      <section id="camera" class="page hidden">
+        <div class="h-screen relative bg-black rounded-lg overflow-hidden">
+          <!-- Camera Feed -->
+          <div class="camera-feed w-full h-full relative flex items-center justify-center bg-black">
+            <div class="camera-placeholder text-center text-muted">
+              <svg class="w-24 h-24 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+              </svg>
+              <div class="text-xl mb-2">Camera Feed</div>
+              <div class="text-sm opacity-70">Backend connection pending</div>
+            </div>
+          </div>
+          
+          <!-- Overlay Controls -->
+          <div class="camera-controls absolute inset-0 pointer-events-none z-10">
+            <!-- Top Controls -->
+            <div class="floating-controls absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-auto">
+              <div class="control-group flex gap-3">
+                <button class="control-btn w-10 h-10 bg-black/60 border border-white/20 rounded-full flex items-center justify-center text-white text-lg cursor-pointer hover:scale-105 transition" id="backBtn">←</button>
+                <button class="control-btn w-10 h-10 bg-black/60 border border-white/20 rounded-full flex items-center justify-center text-white text-lg cursor-pointer hover:scale-105 transition" id="menuBtn">☰</button>
+              </div>
+              
+              <div class="control-group flex gap-3">
+                <div class="camera-taskbar-item flex items-center gap-2 px-3 py-2 bg-black/60 rounded-lg text-white text-sm font-medium">
+                  <span>Distance:</span>
+                  <span id="cameraDistanceValue">0.0m</span>
+                </div>
+                <div class="camera-taskbar-item flex items-center gap-2 px-3 py-2 bg-black/60 rounded-lg text-white text-sm font-medium">
+                  <div class="w-2 h-2 bg-accent2 rounded-full" id="cameraConnectionStrength"></div>
+                  <span id="cameraConnectionText">Strong</span>
+                </div>
+                <div class="camera-taskbar-item flex items-center gap-2 px-3 py-2 bg-black/60 rounded-lg text-white text-sm font-medium">
+                  <span id="cameraBatteryPercentage">85%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compass -->
+            <div class="camera-compass absolute bottom-80 right-12 w-24 h-24 bg-black/60 rounded-2xl flex items-center justify-center border-2 border-white/30 z-15">
+              <div class="camera-compass-needle w-1 h-10 bg-accent transform-origin-bottom transition-transform" id="cameraCompassNeedle"></div>
+              <div class="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold">N</div>
+              <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold">S</div>
+            </div>
+
+            <!-- Motion Sliders -->
+            <div class="absolute bottom-20 left-12 w-32 pointer-events-auto">
+              <div class="bg-black/60 rounded-lg p-4 backdrop-blur-sm border border-white/20">
+                <div class="text-white text-xs font-semibold mb-2 text-center">FWD/BCW</div>
+                <input id="cameraSliderFB" type="range" min="-255" max="255" value="0" step="5" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent" style="writing-mode: bt-lr; -webkit-appearance: slider-vertical;">
+                <div class="text-white text-xs text-center mt-2" id="cameraValFB">0</div>
+              </div>
+            </div>
+            
+            <div class="absolute bottom-20 right-12 w-32 pointer-events-auto">
+              <div class="bg-black/60 rounded-lg p-4 backdrop-blur-sm border border-white/20">
+                <div class="text-white text-xs font-semibold mb-2 text-center">LEF/RIG</div>
+                <input id="cameraSliderLR" type="range" min="-255" max="255" value="0" step="5" class="slider w-full h-2 bg-hover rounded-lg appearance-none cursor-pointer accent-accent">
+                <div class="text-white text-xs text-center mt-2" id="cameraValLR">0</div>
+              </div>
+            </div>
+
+            <!-- Bottom Action Buttons -->
+            <div class="bottom-controls absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-5 items-center pointer-events-auto">
+              <button class="action-btn px-6 py-3 bg-accent/80 border border-accent rounded-full text-white text-sm font-semibold cursor-pointer hover:scale-105 transition shadow-lg" id="initArmsBtn">Init Arms</button>
+              <button class="action-btn px-6 py-3 bg-accent/80 border border-accent rounded-full text-white text-sm font-semibold cursor-pointer hover:scale-105 transition shadow-lg" id="openCameraBtn">Open</button>
+              <button class="action-btn px-6 py-3 bg-accent/80 border border-accent rounded-full text-white text-sm font-semibold cursor-pointer hover:scale-105 transition shadow-lg" id="closeCameraBtn">Close</button>
+              <button class="action-btn px-6 py-3 bg-danger/80 border border-danger rounded-full text-white text-sm font-semibold cursor-pointer hover:scale-105 transition shadow-lg" id="stopBtn">STOP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+       <!-- Telemetry Page -->
+       <section id="telemetry" class="page hidden">
+         <div class="mb-6">
+           <h2 class="text-3xl font-bold text-accent mb-2">Robot Telemetry</h2>
+           <p class="text-muted">Real-time sensor data and robot status from incoming JSON</p>
+         </div>
+         
+         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+           <!-- Bot Status Card -->
+           <div class="bg-card rounded-lg border border-border p-6">
+             <h3 class="text-lg font-semibold text-accent mb-4">Bot Status</h3>
+             <div class="space-y-3">
+               <div class="flex justify-between">
+                 <span class="text-muted">Current Speed:</span>
+                 <span class="text-accent font-medium" id="currentSpeed">0 m/s</span>
+               </div>
+               <div class="flex justify-between">
+                 <span class="text-muted">Distance Travelled:</span>
+                 <span class="text-accent2 font-medium" id="distanceTravelled">0.0 m</span>
+               </div>
+               <div class="flex justify-between">
+                 <span class="text-muted">Battery Level:</span>
+                 <span class="text-accent font-medium" id="batteryLevel">0%</span>
+               </div>
+               <div class="flex justify-between">
+                 <span class="text-muted">Compass Heading:</span>
+                 <span class="text-accent2 font-medium" id="compassHeading">0°</span>
+               </div>
+             </div>
+           </div>
+
+           <!-- Voltage Readings Card -->
+           <div class="bg-card rounded-lg border border-border p-6">
+             <h3 class="text-lg font-semibold text-accent mb-4">Voltage Readings</h3>
+             <div class="space-y-3">
+               <div class="flex justify-between">
+                 <span class="text-muted">Arm A Voltage:</span>
+                 <span class="text-accent font-medium" id="armAVoltage">0.0V</span>
+               </div>
+               <div class="flex justify-between">
+                 <span class="text-muted">Arm B Voltage:</span>
+                 <span class="text-accent2 font-medium" id="armBVoltage">0.0V</span>
+               </div>
+               <div class="flex justify-between">
+                 <span class="text-muted">Main Battery:</span>
+                 <span class="text-accent font-medium" id="mainBatteryVoltage">0.0V</span>
+               </div>
+               <div class="flex justify-between">
+                 <span class="text-muted">System Voltage:</span>
+                 <span class="text-accent2 font-medium" id="systemVoltage">0.0V</span>
+               </div>
+               </div>
+             </div>
+           </div>
+
+           <!-- Servo Positions Card -->
+           <div class="bg-card rounded-lg border border-border p-6">
+             <h3 class="text-lg font-semibold text-accent mb-4">Servo Positions</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+             <div class="space-y-3">
+               <div class="flex justify-between">
+                <span class="text-muted">J1A Servo 1:</span>
+                 <span class="text-accent font-medium" id="j1aServo1Pos">0°</span>
+               </div>
+               <div class="flex justify-between">
+                <span class="text-muted">J1A Servo 2:</span>
+                 <span class="text-accent2 font-medium" id="j1aServo2Pos">0°</span>
+               </div>
+               <div class="flex justify-between">
+                <span class="text-muted">J2A Servo 1:</span>
+                 <span class="text-accent font-medium" id="j2aServo1Pos">0°</span>
+               </div>
+               <div class="flex justify-between">
+                <span class="text-muted">J2A Servo 2:</span>
+                 <span class="text-accent2 font-medium" id="j2aServo2Pos">0°</span>
+               </div>
+            </div>
+            <div class="space-y-3">
+               <div class="flex justify-between">
+                <span class="text-muted">J1B Servo 1:</span>
+                 <span class="text-accent font-medium" id="j1bServo1Pos">0°</span>
+               </div>
+               <div class="flex justify-between">
+                <span class="text-muted">J1B Servo 2:</span>
+                 <span class="text-accent2 font-medium" id="j1bServo2Pos">0°</span>
+               </div>
+               <div class="flex justify-between">
+                <span class="text-muted">J2B Servo 1:</span>
+                 <span class="text-accent font-medium" id="j2bServo1Pos">0°</span>
+               </div>
+               <div class="flex justify-between">
+                <span class="text-muted">J2B Servo 2:</span>
+                 <span class="text-accent2 font-medium" id="j2bServo2Pos">0°</span>
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>

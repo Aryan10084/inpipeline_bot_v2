@@ -1,0 +1,51 @@
+{
+  "timestamp": "2024-01-15T10:30:00Z",
+  "bot_status": {
+    "current_speed": 0.0,
+    "distance_travelled": 12.5,
+    "battery_level": 85,
+    "compass_heading": 135,
+    "odometry": {
+      "x": 2.3,
+      "y": 1.7,
+      "z": 0.0
+    }
+  },
+  "voltage_readings": {
+    "arm_a_voltage": 12.4,
+    "arm_b_voltage": 12.2,
+    "main_battery_voltage": 24.8,
+    "system_voltage": 5.0
+  },
+  "current_readings": {
+    "j1a_current": 0.5,
+    "j2a_current": 0.3,
+    "j1b_current": 0.4,
+    "j2b_current": 0.2,
+    "total_current": 1.4
+  },
+  "servo_positions": {
+    "j1a_servo_1_position": 45,
+    "j1a_servo_2_position": -30,
+    "j2a_servo_1_position": 60,
+    "j2a_servo_2_position": -15,
+    "j1b_servo_1_position": -45,
+    "j1b_servo_2_position": 30,
+    "j2b_servo_1_position": -60,
+    "j2b_servo_2_position": 15
+  },
+  "system_status": {
+    "connection_status": "connected",
+    "temperature": 28.5,
+    "last_update": "2024-01-15T10:30:00Z",
+    "data_rate": 10.0,
+    "error_count": 0,
+    "uptime": 3600
+  },
+  "sensors": {
+    "temperature": 28.5,
+    "pressure": 1013.25,
+    "humidity": 45.2,
+    "gas_level": "safe"
+  }
+}

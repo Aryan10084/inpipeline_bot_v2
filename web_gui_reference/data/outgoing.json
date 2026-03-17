@@ -1,0 +1,33 @@
+{
+  "timestamp": "2024-01-15T10:30:00Z",
+  "commands": {
+    "joint_commands": {
+      "J1A": 0,
+      "J2A": 0,
+      "J1B": 0,
+      "J2B": 0
+    },
+    "motion_commands": {
+      "FWD": 0,
+      "BCW": 0,
+      "LEF": 0,
+      "RIG": 0
+    },
+    "camera_commands": {
+      "OPEN": false,
+      "CLOSE": false,
+      "INIT_ARMS": false
+    },
+    "system_commands": {
+      "STOP": false,
+      "SPEED": 100,
+      "MIRROR_ARMS": false
+    }
+  },
+  "settings": {
+    "mirror_arms": false,
+    "auto_center": true,
+    "log_level": "info",
+    "update_rate": 10
+  }
+}

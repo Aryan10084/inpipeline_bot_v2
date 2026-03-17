@@ -1,0 +1,322 @@
+/* ========================================
+   Sony SSUP Bot - Custom CSS
+   ========================================
+   Minimal custom styles for the robot control dashboard
+   Most styling is handled by Tailwind CSS classes
+*/
+
+/* ========================================
+   LAYOUT FIXES
+   ======================================== */
+
+/* Ensure proper flexbox layout */
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-shrink-0 { flex-shrink: 0; }
+
+/* Page visibility */
+.page {
+  width: 100%;
+  min-height: calc(100vh - 3rem);
+  padding: 1.5rem;
+  display: block;
+}
+
+.page.hidden {
+  display: none !important;
+}
+
+/* Main content area */
+main {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* Sidebar toggle button */
+#sidebarToggle {
+  transition: all 0.3s ease;
+}
+
+/* ========================================
+   SLIDER STYLING
+   ======================================== */
+
+/* Custom slider appearance */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-track {
+  background: #243447;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #4a90e2;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: #357abd;
+  transform: scale(1.1);
+}
+
+.slider::-moz-range-track {
+  background: #243447;
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.slider::-moz-range-thumb {
+  background: #4a90e2;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  background: #357abd;
+  transform: scale(1.1);
+}
+
+/* ========================================
+   VERTICAL SLIDERS (Camera Page)
+   ======================================== */
+
+/* Vertical slider styling for camera controls */
+.slider[style*="writing-mode"] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  height: 200px;
+  width: 8px;
+}
+
+.slider[style*="writing-mode"]::-webkit-slider-track {
+  width: 8px;
+  height: 200px;
+}
+
+.slider[style*="writing-mode"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========================================
+   CAMERA OVERLAY STYLES
+   ======================================== */
+
+/* Camera feed container */
+.camera-feed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Camera controls overlay */
+.camera-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Floating controls */
+.floating-controls {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto;
+}
+
+/* Control groups */
+.control-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Control buttons */
+.control-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+  transform: scale(1.05);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Camera taskbar items */
+.camera-taskbar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Compass */
+.camera-compass {
+  position: absolute;
+  bottom: 20rem;
+  right: 3rem;
+  width: 6rem;
+  height: 6rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  z-index: 15;
+}
+
+.camera-compass-needle {
+  width: 0.25rem;
+  height: 2.5rem;
+  background: #4a90e2;
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+/* Bottom controls */
+.bottom-controls {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.action-btn {
+  padding: 0.75rem 1.5rem;
+  background: rgba(74, 144, 226, 0.8);
+  border: 1px solid #4a90e2;
+  border-radius: 9999px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:hover {
+  transform: scale(1.05);
+  background: rgba(74, 144, 226, 1);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+  
+  .camera-compass {
+    bottom: 15rem;
+    right: 1rem;
+    width: 4rem;
+    height: 4rem;
+  }
+  
+  .bottom-controls {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .action-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+/* Smooth transitions for all interactive elements */
+button, input, .control-btn, .action-btn {
+  transition: all 0.2s ease;
+}
+
+/* Hover effects */
+button:hover, .control-btn:hover, .action-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Focus states for accessibility */
+button:focus, input:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+/* Text selection */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Smooth scrolling */
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

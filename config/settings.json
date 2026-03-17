@@ -1,0 +1,13 @@
+{
+  "pi_ip": "192.168.29.171",
+  "pi_port": 8000,
+  "websocket_port": 8000,
+  "demo_mode": false,
+  "pipeline_diameter": 300,
+  "video_quality": 80,
+  "telemetry_update_rate": 10,
+  "connection_timeout": 5.0,
+  "auto_reconnect": true,
+  "ros2_integration": true,
+  "mock_mode": false
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sony SSUP Bot - ROS 2 Integration Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/roslib/build/roslib.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .nav-btn.bg-accent { background-color: #3b82f6; }
+        .bg-hover:hover { background-color: #374151; }
+        .text-text { color: #d1d5db; }
+        .bg-danger { background-color: #ef4444; }
+        .bg-accent2 { background-color: #10b981; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Header -->
+    <div class="bg-gray-800 p-4 border-b border-gray-700">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold">🤖 Sony SSUP Bot - ROS 2 Dashboard</h1>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <div id="statusDot" class="w-3 h-3 bg-danger rounded-full"></div>
+                    <span id="statusText" class="text-sm">Disconnected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-800 p-4 border-b border-gray-700">
+        <div class="flex space-x-4">
+            <button class="nav-btn bg-accent text-white px-4 py-2 rounded" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn hover:bg-hover text-text px-4 py-2 rounded" data-page="joint-states">Joint States</button>
+            <button class="nav-btn hover:bg-hover text-text px-4 py-2 rounded" data-page="telemetry">Telemetry</button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page p-6">
+        <h2 class="text-xl font-bold mb-4">Motion Controls</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded" data-command="FWD">Forward</button>
+            <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded" data-command="BWD">Backward</button>
+            <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded" data-command="LEFT">Left</button>
+            <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded" data-command="RIGHT">Right</button>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Speed Control</label>
+            <div class="flex items-center space-x-2">
+                <input type="number" value="100" min="0" max="255" class="bg-gray-700 text-white px-3 py-2 rounded w-20">
+                <button class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded">Set Speed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Joint States Page -->
+    <div id="joint-states" class="page p-6 hidden">
+        <h2 class="text-xl font-bold mb-4">Joint Controls</h2>
+        
+        <!-- Servo Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-gray-800 p-4 rounded">
+                <h3 class="text-lg font-semibold mb-4">Arm A Joints</h3>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">J1A: <span id="valJ1A">0°</span></label>
+                    <input type="range" id="sliderJ1A" min="-135" max="135" value="0" class="w-full">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">J2A: <span id="valJ2A">0°</span></label>
+                    <input type="range" id="sliderJ2A" min="-135" max="135" value="0" class="w-full">
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-4 rounded">
+                <h3 class="text-lg font-semibold mb-4">Arm B Joints</h3>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">J1B: <span id="valJ1B">0°</span></label>
+                    <input type="range" id="sliderJ1B" min="-135" max="135" value="0" class="w-full">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">J2B: <span id="valJ2B">0°</span></label>
+                    <input type="range" id="sliderJ2B" min="-135" max="135" value="0" class="w-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Motion Sliders -->
+        <div class="bg-gray-800 p-4 rounded mb-6">
+            <h3 class="text-lg font-semibold mb-4">Motion Control</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Forward/Backward: <span id="valFB">0</span></label>
+                    <input type="range" id="sliderFB" min="-255" max="255" value="0" class="w-full">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Left/Right: <span id="valLR">0</span></label>
+                    <input type="range" id="sliderLR" min="-255" max="255" value="0" class="w-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="bg-gray-800 p-4 rounded">
+            <h3 class="text-lg font-semibold mb-4">Presets</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <button onclick="setSliderValue('sliderJ1A', 45)" class="bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-sm">J1A +45°</button>
+                <button onclick="setSliderValue('sliderJ1A', -45)" class="bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-sm">J1A -45°</button>
+                <button onclick="setSliderValue('sliderJ2A', 90)" class="bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-sm">J2A +90°</button>
+                <button onclick="setSliderValue('sliderJ2A', -90)" class="bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded text-sm">J2A -90°</button>
+            </div>
+        </div>
+
+        <!-- Arm Control Buttons -->
+        <div class="bg-gray-800 p-4 rounded mt-4">
+            <h3 class="text-lg font-semibold mb-4">Arm Commands</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <button id="initArmsBtn" class="bg-yellow-600 hover:bg-yellow-700 px-3 py-2 rounded text-sm">Init Arms</button>
+                <button id="resetArmsBtn" class="bg-red-600 hover:bg-red-700 px-3 py-2 rounded text-sm">Reset Arms</button>
+                <button id="openArmsBtn" class="bg-green-600 hover:bg-green-700 px-3 py-2 rounded text-sm">Open Arms</button>
+                <button id="closeArmsBtn" class="bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded text-sm">Close Arms</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Telemetry Page -->
+    <div id="telemetry" class="page p-6 hidden">
+        <h2 class="text-xl font-bold mb-4">Robot Telemetry</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Bot Status -->
+            <div class="bg-gray-800 p-4 rounded">
+                <h3 class="text-lg font-semibold mb-4">Bot Status</h3>
+                <div class="space-y-2">
+                    <div>Speed: <span id="currentSpeed">0 m/s</span></div>
+                    <div>Distance: <span id="distanceTravelled">0.0 m</span></div>
+                    <div>Battery: <span id="batteryLevel">0%</span></div>
+                    <div>Heading: <span id="compassHeading">0°</span></div>
+                </div>
+            </div>
+
+            <!-- Voltage Readings -->
+            <div class="bg-gray-800 p-4 rounded">
+                <h3 class="text-lg font-semibold mb-4">Voltage</h3>
+                <div class="space-y-2">
+                    <div>Arm A: <span id="armAVoltage">0.0V</span></div>
+                    <div>Arm B: <span id="armBVoltage">0.0V</span></div>
+                    <div>Main Battery: <span id="mainBatteryVoltage">0.0V</span></div>
+                    <div>System: <span id="systemVoltage">0.0V</span></div>
+                </div>
+            </div>
+
+            <!-- ROS 2 Status -->
+            <div class="bg-gray-800 p-4 rounded">
+                <h3 class="text-lg font-semibold mb-4">ROS 2 Status</h3>
+                <div class="space-y-2">
+                    <div>ROSBridge: <span id="rosStatus" class="text-red-400">Disconnected</span></div>
+                    <div>Topics: <span id="topicCount">0</span></div>
+                    <div>Last Publish: <span id="lastPublish">Never</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Section -->
+        <div class="bg-gray-800 p-4 rounded mt-6">
+            <h3 class="text-lg font-semibold mb-4">System Log</h3>
+            <div id="log" class="bg-gray-900 p-3 rounded h-32 overflow-y-auto text-sm font-mono">
+                <!-- Log entries will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ROS 2 Connection Info -->
+    <div class="fixed bottom-4 right-4 bg-gray-800 p-4 rounded shadow-lg">
+        <div class="text-sm">
+            <div class="font-semibold mb-2">ROS 2 Topics:</div>
+            <div class="text-green-400">📡 /joint_control</div>
+            <div class="text-blue-400">🤖 /bot_move</div>
+            <div class="text-xs text-gray-400 mt-2">ROSBridge: ws://localhost:9090</div>
+        </div>
+    </div>
+
+    <!-- Include the main JavaScript file -->
+    <script src="js/app.js"></script>
+</body>
+</html>

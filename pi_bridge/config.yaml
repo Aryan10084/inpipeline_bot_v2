@@ -1,0 +1,96 @@
+# Raspberry Pi Bridge Configuration
+
+# Network Settings
+network:
+  host: "0.0.0.0"  # Listen on all interfaces
+  rest_port: 8000
+  websocket_port: 8001
+  
+# Camera Settings
+camera:
+  device: 0  # /dev/video0
+  width: 640
+  height: 480
+  fps: 30
+  mjpeg_quality: 85
+  
+# Video Streaming
+video:
+  stream_fps: 10  # Frames per second to stream
+  enable_ml: true  # Enable ML processing
+  ml_model_path: "models/defect_detection.pt"
+  
+# Telemetry Settings
+telemetry:
+  update_rate: 10  # Hz
+  buffer_size: 100
+  
+# Sensor Configuration
+sensors:
+  imu:
+    topic: "/imu/data"
+    calibration_samples: 100
+  encoders:
+    topic: "/encoders"
+    counts_per_revolution: 360
+  gas:
+    topic: "/gas_sensor"
+    threshold_ppm: 1000
+  temperature:
+    topic: "/temperature"
+  pressure:
+    topic: "/pressure"
+  battery:
+    topic: "/battery"
+    min_voltage: 10.0
+    max_voltage: 12.6
+  humidity:
+    topic: "/humidity"
+    
+# Motor Configuration
+motors:
+  max_speed: 255
+  acceleration: 50
+  deceleration: 100
+  
+# Joint Configuration
+joints:
+  J1A:
+    min_angle: -55
+    max_angle: 55
+    topic: "/joint/j1a"
+  J2A:
+    min_angle: -55
+    max_angle: 55
+    topic: "/joint/j2a"
+  J1B:
+    min_angle: -55
+    max_angle: 55
+    topic: "/joint/j1b"
+  J2B:
+    min_angle: -55
+    max_angle: 55
+    topic: "/joint/j2b"
+    
+# ROS2 Settings
+ros2:
+  namespace: "/pipeline_robot"
+  qos_profile: "sensor_data"
+  
+# Calibration
+calibration:
+  imu_samples: 100
+  motor_test_speed: 50
+  timeout: 30  # seconds
+  
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "/var/log/pi_bridge.log"
+  max_size_mb: 100
+  
+# Safety
+safety:
+  emergency_stop_timeout: 0.5  # seconds
+  watchdog_timeout: 2.0  # seconds
+  max_current: 3.0  # Amperes
